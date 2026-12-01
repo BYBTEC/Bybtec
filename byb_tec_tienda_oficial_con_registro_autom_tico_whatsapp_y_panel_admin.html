@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BYB TEC | Tecnología &amp; Audio</title>
+  <meta name="description" content="BYB TEC - Cargador Apple 20W USB-C, AirPods Pro 2da Gen, AirPods Max, Parlante JBL Go 4 Pro y combos seleccionados. Consultá y pedí directo por WhatsApp." />
+
+  <!-- Inter Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            display: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            byb: {
+              bg: '#F5F5F7',
+              card: '#FFFFFF',
+              text: '#1D1D1F',
+              muted: '#6E6E73',
+              accent: '#0071E3',
+              accentHover: '#0077ED',
+              border: '#E5E5EA',
+              darkBg: '#0B0B0D',
+              darkCard: '#161618',
+              darkElevated: '#1F1F23',
+              darkBorder: '#2C2C32',
+              darkMuted: '#98989D'
+            }
+          },
+          boxShadow: {
+            soft: '0 4px 24px -2px rgba(0, 0, 0, 0.05)',
+            hover: '0 16px 36px -6px rgba(0, 0, 0, 0.12)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .glass-nav {
+      background: rgba(245, 245, 247, 0.85);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+    }
+
+    .dark .glass-nav {
+      background: rgba(11, 11, 13, 0.85);
+    }
+
+    .card-item {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .card-item:hover {
+      transform: translateY(-5px);
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    .toast-anim {
+      animation: toastIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-byb-bg text-byb-text dark:bg-byb-darkBg dark:text-white transition-colors duration-300 selection:bg-byb-accent selection:text-white">
+
+  <!-- Apply saved theme before initial render to prevent flash -->
+  <script>
+    (function applySavedTheme() {
+      try {
+        const saved = localStorage.getItem("byb_tec_theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (saved === "dark" || (!saved && prefersDark)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (err) {
+        // Ignore storage restrictions
+      }
+    })();
+  </script>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-byb-border/80 dark:border-byb-darkBorder/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Brand Logo -->
+      <a href="#inicio" class="flex items-center gap-2 shrink-0 group">
+        <div class="w-9 h-9 rounded-xl bg-byb-text dark:bg-byb-accent text-white flex items-center justify-center shadow-sm group-hover:bg-byb-accent transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+          </svg>
+        </div>
+        <span class="font-bold text-lg sm:text-xl tracking-tight text-byb-text dark:text-white">
+          BYB <span class="text-byb-accent">TEC</span>
+        </span>
+      </a>
+
+      <!-- Desktop Category Links -->
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-byb-muted dark:text-byb-darkMuted" aria-label="Navegación principal">
+        <a href="#catalogo" onclick="selectCategory('all')" class="hover:text-byb-text dark:hover:text-white transition-colors">Todos</a>
+        <a href="#catalogo" onclick="selectCategory('cargadores')" class="hover:text-byb-text dark:hover:text-white transition-colors">Cargadores</a>
+        <a href="#catalogo" onclick="selectCategory('audio')" class="hover:text-byb-text dark:hover:text-white transition-colors">Audio</a>
+        <a href="#catalogo" onclick="selectCategory('combos')" class="hover:text-byb-text dark:hover:text-white transition-colors">Combos</a>
+      </nav>
+
+      <!-- Real-Time Search Input (Desktop / Tablet) -->
+      <div class="hidden sm:flex items-center flex-1 max-w-xs relative">
+        <svg class="w-4 h-4 text-byb-muted dark:text-byb-darkMuted absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          id="search-desktop"
+          type="search"
+          oninput="setSearchQuery(this.value)"
+          placeholder="Buscar en BYB TEC..."
+          aria-label="Buscar productos"
+          class="w-full pl-9 pr-3 py-1.5 rounded-full bg-white dark:bg-byb-darkElevated border border-byb-border dark:border-byb-darkBorder text-sm text-byb-text dark:text-white placeholder:text-byb-muted dark:placeholder:text-byb-darkMuted focus:outline-none focus:border-byb-accent transition-colors"
+        />
+      </div>
+
+      <!-- Header Utility Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="openQuickWhatsAppReportModal()"
+          aria-label="Ver reporte de WhatsApp por producto"
+          title="Reporte WhatsApp por producto"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white dark:bg-byb-darkElevated border border-byb-border dark:border-byb-darkBorder hover:border-emerald-500/60 text-byb-text dark:text-white text-xs sm:text-sm font-semibold transition-all active:scale-95"
+        >
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="hidden md:inline">Reporte WA</span>
+          <span id="header-wa-total-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold rounded-full bg-emerald-600 text-white">0</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="toggleTheme()"
+          aria-label="Cambiar tema claro u oscuro"
+          title="Cambiar tema"
+          class="p-2 rounded-full bg-white dark:bg-byb-darkElevated border border-byb-border dark:border-byb-darkBorder text-byb-text dark:text-white hover:border-byb-accent/60 transition-all active:scale-95"
+        >
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden text-byb-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          onclick="toggleCartDrawer(true)"
+          aria-label="Abrir carrito de compras"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white dark:bg-byb-darkElevated border border-byb-border dark:border-byb-darkBorder hover:border-byb-accent/60 text-byb-text dark:text-white text-sm font-semibold transition-all active:scale-95"
+        >
+          <svg class="w-4 h-4 text-byb-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="hidden sm:inline">Carrito</span>
+          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold rounded-full bg-byb-accent text-white">0</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="toggleMobileMenu()"
+          aria-label="Abrir menú"
+          class="lg:hidden p-2 rounded-xl bg-white dark:bg-byb-darkElevated border border-byb-border dark:border-byb-darkBorder text-byb-text dark:text-white"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation & Search -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-byb-darkCard border-b border-byb-border dark:border-byb-darkBorder px-4 pt-3 pb-4 space-y-2">
+      <div class="sm:hidden relative mb-2">
+        <svg class="w-4 h-4 text-byb-muted dark:text-byb-darkMuted absolute left-3.5 top-2.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          id="search-mobile"
+          type="search"
+          oninput="setSearchQuery(this.value)"
+          placeholder="Buscar productos..."
+          class="w-full pl-9 pr-3 py-2 rounded-full bg-byb-bg dark:bg-byb-darkElevated border border-byb-border dark:border-byb-darkBorder text-sm text-byb-text dark:text-white focus:outline-none focus:border-byb-accent"
+        />
+      </div>
+      <a href="#catalogo" onclick="selectCategory('all'); toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-medium text-byb-text dark:text-white hover:bg-byb-bg dark:hover:bg-byb-darkElevated">Todos los productos</a>
+      <a href="#catalogo" onclick="selectCategory('cargadores'); toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-medium text-byb-text dark:text-white hover:bg-byb-bg dark:hover:bg-byb-darkElevated">Cargadores</a>
+      <a href="#catalogo" onclick="selectCategory('audio'); toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-medium text-byb-text dark:text-white hover:bg-byb-bg dark:hover:bg-byb-darkElevated">Audio</a>
+      <a href="#catalogo" onclick="selectCategory('combos'); toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-medium text-byb-accent hover:bg-byb-bg dark:hover:bg-byb-darkElevated">Combos</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="inicio" class="pt-28 pb-10 sm:pt-36 sm:pb-14 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="bg-white dark:bg-byb-darkCard rounded-[2rem] p-8 sm:p-12 lg:p-14 shadow-soft border border-white dark:border-byb-darkBorder relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-80 h-80 bg-byb-accent/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-sky-300/20 dark:bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl mx-auto text-center">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-byb-bg dark:bg-byb-darkElevated border border-byb-border dark:border-byb-darkBorder text-xs font-semibold text-byb-text dark:text-white mb-5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            BYB TEC • Atención directa por WhatsApp
+          </span>
+
+          <h1 class="font-bold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-byb-text dark:text-white leading-[1.1] mb-4">
+            Tecnología, carga rápida y sonido en <span class="text-byb-accent">BYB TEC</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-byb-muted dark:text-byb-darkMuted max-w-2xl mx-auto leading-relaxed mb-8">
+            Cargador Apple 20W USB-C, AirPods Pro 2da Gen, AirPods Max, Parlante JBL Go 4 Pro y combos seleccionados. Elegí tus productos y escribinos directo por WhatsApp.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a href="#catalogo" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-byb-accent hover:bg-byb-accentHover text-white font-semibold text-sm sm:text-base shadow-md shadow-byb-accent/20 transition-all active:scale-95">
+              Ver Catálogo
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a
+              href="https://wa.me/5491167926416?text=%C2%A1Hola%20*BYB%20TEC*!%20%F0%9F%91%8B%20Quiero%20hacer%20una%20consulta%20sobre%20los%20productos."
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="trackGeneralWhatsAppClick('Hero principal')"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm sm:text-base shadow-md shadow-emerald-600/20 transition-all active:scale-95"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+              </svg>
+              Consultar por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <section id="catalogo" class="py-8 sm:py-14 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-byb-accent">Catálogo</span>
+          <h2 class="font-bold text-2xl sm:text-4xl text-byb-text dark:text-white tracking-tight mt-1">
+            Productos disponibles
+          </h2>
+        </div>
+
+        <!-- Category Filters -->
+        <div id="category-filters" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filtrar por categoría">
+          <button type="button" data-cat="all" onclick="selectCategory('all')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold transition-all bg-byb-text dark:bg-byb-accent text-white shadow-sm">
+            Todos
+          </button>
+          <button type="button" data-cat="cargadores" onclick="selectCategory('cargadores')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold transition-all bg-white dark:bg-byb-darkCard text-byb-muted dark:text-byb-darkMuted hover:text-byb-text dark:hover:text-white border border-byb-border dark:border-byb-darkBorder">
+            Cargadores
+          </button>
+          <button type="button" data-cat="audio" onclick="selectCategory('audio')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold transition-all bg-white dark:bg-byb-darkCard text-byb-muted dark:text-byb-darkMuted hover:text-byb-text dark:hover:text-white border border-byb-border dark:border-byb-darkBorder">
+            Audio
+          </button>
+          <button type="button" data-cat="combos" onclick="selectCategory('combos')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold transition-all bg-white dark:bg-byb-darkCard text-byb-muted dark:text-byb-darkMuted hover:text-byb-text dark:hover:text-white border border-byb-border dark:border-byb-darkBorder">
+            Combos
+          </button>
+        </div>
+      </div>
+
+      <!-- 6-Product Grid -->
+      <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered dynamically via renderCatalog() -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white dark:bg-byb-darkCard border-t border-byb-border dark:border-byb-darkBorder mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-byb-border/70 dark:border-byb-darkBorder">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="font-bold text-lg tracking-tight text-byb-text dark:text-white">
+              BYB <span class="text-byb-accent">TEC</span>
+            </span>
+          </div>
+          <p class="text-sm text-byb-muted dark:text-byb-darkMuted max-w-md">
+            Agregá productos al carrito o tocá WhatsApp en cualquiera para iniciar tu pedido al instante.
+          </p>
+        </div>
+
+        <a
+          href="https://wa.me/5491167926416?text=%C2%A1Hola%20*BYB%20TEC*!%20%F0%9F%91%8B%20Quiero%20hacer%20una%20consulta%20sobre%20los%20productos."
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="trackGeneralWhatsAppClick('Pie de página')"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition-all active:scale-95 self-start md:self-auto"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          WhatsApp +54 9 11 6792-6416
+        </a>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-byb-muted dark:text-byb-darkMuted">
+        <p>© <span id="footer-year"></span> BYB TEC. Todos los derechos reservados.</p>
+        <div class="flex items-center gap-4">
+          <p>Precios en pesos argentinos ($ ARS).</p>
+          <button
+            type="button"
+            onclick="openAdminAccess()"
+            class="inline-flex items-center gap-1 text-byb-muted/80 dark:text-byb-darkMuted/80 hover:text-byb-accent transition-colors font-medium"
+            title="Acceso privado para administración"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            Admin
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick WhatsApp Click Report Modal -->
+  <div id="quick-wa-report-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="quick-wa-report-title">
+    <div class="bg-white dark:bg-byb-darkCard rounded-[2rem] max-w-2xl w-full overflow-hidden shadow-2xl border border-byb-border dark:border-byb-darkBorder flex flex-col max-h-[90vh]">
+      <div class="px-6 py-4 border-b border-byb-border dark:border-byb-darkBorder flex items-center justify-between bg-byb-bg/60 dark:bg-byb-darkElevated/60">
+        <div>
+          <h2 id="quick-wa-report-title" class="font-bold text-lg sm:text-xl text-byb-text dark:text-white">Reporte WhatsApp por Producto</h2>
+          <p class="text-xs text-byb-muted dark:text-byb-darkMuted">Aperturas de WhatsApp discriminadas por cada producto de BYB TEC</p>
+        </div>
+        <button type="button" onclick="closeQuickWhatsAppReportModal()" aria-label="Cerrar reporte de WhatsApp" class="p-2 rounded-full bg-white dark:bg-byb-darkCard border border-byb-border dark:border-byb-darkBorder text-byb-text dark:text-white hover:bg-byb-border dark:hover:bg-byb-darkBorder transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div class="rounded-2xl bg-byb-bg dark:bg-byb-darkElevated p-3.5 border border-byb-border/70 dark:border-byb-darkBorder">
+            <span class="text-xs text-byb-muted dark:text-byb-darkMuted block">Clics en productos</span>
+            <span id="quick-wa-total-product" class="font-extrabold text-xl text-byb-text dark:text-white">0</span>
+          </div>
+          <div class="rounded-2xl bg-byb-bg dark:bg-byb-darkElevated p-3.5 border border-byb-border/70 dark:border-byb-darkBorder">
+            <span class="text-xs text-byb-muted dark:text-byb-darkMuted block">Consultas generales</span>
+            <span id="quick-wa-total-general" class="font-extrabold text-xl text-byb-text dark:text-white">0</span>
+          </div>
+          <div class="col-span-2 sm:col-span-1 rounded-2xl bg-byb-bg dark:bg-byb-darkElevated p-3.5 border border-byb-border/70 dark:border-byb-darkBorder">
+            <span class="text-xs text-byb-muted dark:text-byb-darkMuted block">Último registro</span>
+            <span id="quick-wa-last-event" class="font-semibold text-xs text-byb-text dark:text-white block mt-1">Sin registros aún</span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-byb-border dark:border-byb-darkBorder">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-byb-bg dark:bg-byb-darkElevated text-xs font-bold uppercase tracking-wider text-byb-muted dark:text-byb-darkMuted border-b border-byb-border dark:border-byb-darkBorder">
+                <th class="py-3 px-4">Producto</th>
+                <th class="py-3 px-4 text-right">Clics WA</th>
+                <th class="py-3 px-4 text-right">%</th>
+                <th class="py-3 px-4 text-right">Último clic</th>
+              </tr>
+            </thead>
+            <tbody id="quick-wa-tbody" class="divide-y divide-byb-border/70 dark:divide-byb-darkBorder"></tbody>
+          </table>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button type="button" onclick="exportReportCSV()" class="px-4 py-2 rounded-full bg-byb-bg dark:bg-byb-darkElevated hover:bg-byb-border dark:hover:bg-byb-darkBorder text-byb-text dark:text-white text-xs sm:text-sm font-semibold border border-byb-border dark:border-byb-darkBorder transition-colors">
+            Exportar CSV
+          </button>
+          <button type="button" onclick="resetLocalWhatsAppReport()" class="px-4 py-2 rounded-full text-red-600 dark:text-red-400 hover:bg-red-500/10 text-xs sm:text-sm font-semibold transition-colors">
+            Reiniciar contadores
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+    <div class="bg-white dark:bg-byb-darkCard rounded-[2rem] max-w-2xl w-full overflow-hidden shadow-2xl border border-byb-border dark:border-byb-darkBorder">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-byb-border dark:border-byb-darkBorder">
+        <span id="modal-category-badge" class="text-xs font-bold uppercase tracking-wider text-byb-accent">Categoría</span>
+        <button type="button" onclick="closeDetailModal()" aria-label="Cerrar detalle" class="p-2 rounded-full bg-byb-bg dark:bg-byb-darkElevated text-byb-text dark:text-white hover:bg-byb-border dark:hover:bg-byb-darkBorder transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <div id="modal-visual-box" class="bg-byb-bg dark:bg-byb-darkElevated rounded-3xl p-6 flex items-center justify-center min-h-[220px]">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <div>
+          <h3 id="modal-product-title" class="font-bold text-2xl text-byb-text dark:text-white leading-tight">Producto</h3>
+          <p id="modal-product-subtitle" class="text-sm text-byb-muted dark:text-byb-darkMuted mt-1">Subtítulo</p>
+
+          <div class="mt-4 pb-4 border-b border-byb-border dark:border-byb-darkBorder">
+            <span id="modal-product-price" class="font-extrabold text-3xl text-byb-text dark:text-white">$0</span>
+          </div>
+
+          <p id="modal-product-desc" class="text-sm text-byb-muted dark:text-byb-darkMuted mt-4 leading-relaxed"></p>
+
+          <ul id="modal-product-specs" class="mt-4 space-y-2 text-xs text-byb-text dark:text-white/90">
+            <!-- Product specifications -->
+          </ul>
+
+          <div class="mt-6 flex flex-col gap-2">
+            <button id="modal-add-cart-btn" type="button" class="w-full py-3 px-5 rounded-full bg-byb-accent hover:bg-byb-accentHover text-white font-semibold text-sm shadow-sm transition-all active:scale-95">
+              Agregar al carrito
+            </button>
+            <a id="modal-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+              </svg>
+              Hablar por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="admin-login-title">
+    <div class="bg-white dark:bg-byb-darkCard rounded-[2rem] max-w-sm w-full p-6 sm:p-7 shadow-2xl border border-byb-border dark:border-byb-darkBorder">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-byb-accent/10 text-byb-accent flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <div>
+            <h2 id="admin-login-title" class="font-bold text-lg text-byb-text dark:text-white leading-tight">Panel Admin</h2>
+            <p class="text-xs text-byb-muted dark:text-byb-darkMuted">BYB TEC • Acceso privado</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeAdminLoginModal()" aria-label="Cerrar acceso admin" class="p-2 rounded-full bg-byb-bg dark:bg-byb-darkElevated text-byb-text dark:text-white hover:bg-byb-border dark:hover:bg-byb-darkBorder transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form onsubmit="submitAdminLogin(event)" class="space-y-4">
+        <div>
+          <label for="admin-pin-input" class="block text-xs font-semibold text-byb-muted dark:text-byb-darkMuted mb-1.5">
+            Contraseña de administrador
+          </label>
+          <input
+            id="admin-pin-input"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Ingresá tu clave..."
+            class="w-full px-4 py-2.5 rounded-2xl bg-byb-bg dark:bg-byb-darkElevated border border-byb-border dark:border-byb-darkBorder text-sm text-byb-text dark:text-white focus:outline-none focus:border-byb-accent"
+          />
+          <p id="admin-login-error" class="hidden text-xs text-red-600 dark:text-red-400 mt-1.5 font-medium">
+            Contraseña incorrecta. Intentá nuevamente.
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3 px-5 rounded-full bg-byb-accent hover:bg-byb-accentHover text-white font-semibold text-sm shadow-sm transition-all active:scale-95"
+        >
+          Ingresar al Panel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div id="admin-panel-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/65 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="admin-panel-title">
+    <div class="bg-white dark:bg-byb-darkCard rounded-[2rem] max-w-5xl w-full overflow-hidden shadow-2xl border border-byb-border dark:border-byb-darkBorder flex flex-col max-h-[92vh]">
+      <div class="px-5 sm:px-7 py-4 border-b border-byb-border dark:border-byb-darkBorder flex flex-wrap items-center justify-between gap-3 bg-byb-bg/60 dark:bg-byb-darkElevated/60">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-byb-accent text-white flex items-center justify-center font-bold text-sm">
+            BYB
+          </div>
+          <div>
+            <h2 id="admin-panel-title" class="font-bold text-lg sm:text-xl text-byb-text dark:text-white">
+              Panel de Administración • BYB TEC
+            </h2>
+            <p class="text-xs text-byb-muted dark:text-byb-darkMuted">
+              Reporte de ventas, clics de WhatsApp y sincronización con Google Sheets
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="logoutAdmin()"
+            class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-byb-darkCard border border-byb-border dark:border-byb-darkBorder text-byb-muted dark:text-byb-darkMuted hover:text-red-600 transition-colors"
+          >
+            Bloquear sesión
+          </button>
+          <button type="button" onclick="closeAdminPanel()" aria-label="Cerrar panel de administración" class="p-2 rounded-full bg-white dark:bg-byb-darkCard border border-byb-border dark:border-byb-darkBorder text-byb-text dark:text-white hover:bg-byb-border dark:hover:bg-byb-darkBorder transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="px-5 sm:px-7 pt-3 border-b border-byb-border dark:border-byb-darkBorder flex items-center gap-2 overflow-x-auto shrink-0">
+        <button
+          type="button"
+          data-admin-tab="ventas"
+          onclick="switchAdminTab('ventas')"
+          class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-byb-accent text-byb-accent whitespace-nowrap transition-colors"
+        >
+          Reporte de Ventas
+        </button>
+        <button
+          type="button"
+          data-admin-tab="whatsapp"
+          onclick="switchAdminTab('whatsapp')"
+          class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-byb-muted dark:text-byb-darkMuted hover:text-byb-text dark:hover:text-white whitespace-nowrap transition-colors"
+        >
+          Reporte de Clics WhatsApp
+        </button>
+        <button
+          type="button"
+          data-admin-tab="webhook"
+          onclick="switchAdminTab('webhook')"
+          class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-byb-muted dark:text-byb-darkMuted hover:text-byb-text dark:hover:text-white whitespace-nowrap transition-colors"
+        >
+          Configuración Webhook
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-7 overflow-y-auto space-y-6 flex-1">
+        <!-- Tab 1: Sales Report -->
+        <div id="admin-tab-ventas" class="space-y-6">
+          <div id="admin-top-seller-banner" class="rounded-2xl bg-byb-accent/10 border border-byb-accent/25 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm"></div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="rounded-2xl bg-byb-bg dark:bg-byb-darkElevated p-4 border border-byb-border/70 dark:border-byb-darkBorder">
+              <span class="text-xs font-medium text-byb-muted dark:text-byb-darkMuted block">Facturación Total</span>
+              <span id="kpi-sales-revenue" class="font-extrabold text-xl sm:text-2xl text-emerald-600 dark:text-emerald-400 mt-1 block">$0</span>
+            </div>
+            <div class="rounded-2xl bg-byb-bg dark:bg-byb-darkElevated p-4 border border-byb-border/70 dark:border-byb-darkBorder">
+              <span class="text-xs font-medium text-byb-muted dark:text-byb-darkMuted block">Unidades Registradas</span>
+              <span id="kpi-sales-units" class="font-extrabold text-xl sm:text-2xl text-byb-text dark:text-white mt-1 block">0</span>
+            </div>
+            <div class="rounded-2xl bg-byb-bg dark:bg-byb-darkElevated p-4 border border-byb-border/70 dark:border-byb-darkBorder">
+              <span class="text-xs font-medium text-byb-muted dark:text-byb-darkMuted block">Ticket Promedio</span>
+              <span id="kpi-sales-avg" class="font-extrabold text-xl sm:text-2xl text-byb-text dark:text-white mt-1 block">$0</span>
+            </div>
+            <div class="rounded-2xl bg-byb-bg dark:bg-byb-darkElevated p-4 border border-byb-border/70 dark:border-byb-darkBorder">
+              <span class="text-xs font-medium text-byb-muted dark:text-byb-darkMuted block">Clics WA en Productos</span>
+              <span id="kpi-sales-wa-clicks" class="font-extrabold text-xl sm:text-2xl text-byb-accent mt-1 block">0</span>
+            </div>
+          </div>
+
+          <!-- Optional Manual Sale Entry -->
+          <div class="rounded-3xl bg-byb-bg/70 dark:bg-byb-darkElevated/70 p-5 border border-byb-border dark:border-byb-darkBorder">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="font-bold text-base text-byb-text dark:text-white">Registrar venta manual extra</h3>
+                <p class="text-xs text-byb-muted dark:text-byb-darkMuted">Cada clic en WhatsApp desde producto, modal o carrito ya registra la venta automáticamente; usá este formulario solo para ajustes o cargas manuales extra.</p>
+              </div>
+              <span id="sale-form-subtotal-preview" class="text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 self-start sm:self-auto">
+                Total venta: $35.000
+              </span>
+            </div>
+
+            <form onsubmit="handleRegisterSale(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+              <div class="lg:col-span-4">
+                <label for="sale-product-select" class="block text-xs font-semibold text-byb-muted dark:text-byb-darkMuted mb-1">Producto</label>
+                <select
+                  id="sale-product-select"
+                  onchange="onSaleProductSelectChange()"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-byb-darkCard border border-byb-border dark:border-byb-darkBorder text-sm text-byb-text dark:text-white focus:outline-none focus:border-byb-accent"
+                ></select>
+              </div>
+
+              <div class="lg:col-span-2">
+                <label for="sale-qty-input" class="block text-xs font-semibold text-byb-muted dark:text-byb-darkMuted mb-1">Cantidad</label>
+                <input
+                  id="sale-qty-input"
+                  type="number"
+                  min="1"
+                  max="999"
+                  value="1"
+                  oninput="updateSaleFormSubtotal()"
+                  required
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-byb-darkCard border border-byb-border dark:border-byb-darkBorder text-sm text-byb-text dark:text-white focus:outline-none focus:border-byb-accent"
+                />
+              </div>
+
+              <div class="lg:col-span-2">
+                <label for="sale-price-input" class="block text-xs font-semibold text-byb-muted dark:text-byb-darkMuted mb-1">Precio unit. ($)</label>
+                <input
+                  id="sale-price-input"
+                  type="number"
+                  min="0"
+                  step="100"
+                  value="35000"
+                  oninput="updateSaleFormSubtotal()"
+                  required
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-byb-darkCard border border-byb-border dark:border-byb-darkBorder text-sm text-byb-text dark:text-white focus:outline-none focus:border-byb-accent"
+                />
+              </div>
+
+              <div class="lg:col-span-2">
+                <label for="sale-channel-input" class="block text-xs font-semibold text-byb-muted dark:text-byb-darkMuted mb-1">Canal / Origen</label>
+                <input
+                  id="sale-channel-input"
+                  type="text"
+                  placeholder="Ej: Ajuste manual"
+                  value="Manual"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-byb-darkCard border border-byb-border dark:border-byb-darkBorder text-sm text-byb-text dark:text-white focus:outline-none focus:border-byb-accent"
+                />
+              </div>
+
+              <div class="lg:col-span-2">
+                <label for="sale-note-input" class="block text-xs font-semibold text-byb-muted dark:text-byb-darkMuted mb-1">Nota</label>
+                <input
+                  id="sale-note-input"
+                  type="text"
+                  placeholder="Detalle opcional"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-byb-darkCard border border-byb-border dark:border-byb-darkBorder text-sm text-byb-text dark:text-white focus:outline-none focus:border-byb-accent"
+                />
+              </div>
+
+              <div class="sm:col-span-2 lg:col-span-12 flex justify-end pt-1">
+                <button
+                  type="submit"
+                  class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition-all active:scale-95"
+                >
+                  + Registrar venta manual
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Sales Breakdown by Product -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="font-bold text-base text-byb-text dark:text-white">Rendimiento de ventas por producto</h3>
+              <button
+                type="button"
+                onclick="exportSalesCSV()"
+                class="px-3.5 py-1.5 rounded-full bg-byb-bg dark:bg-byb-darkElevated hover:bg-byb-border dark:hover:bg-byb-darkBorder border border-byb-border dark:border-byb-darkBorder text-xs font-semibold text-byb-text dark:text-white transition-colors"
+              >
+                Exportar ventas CSV
+              </button>
+            </div>
+            <div class="overflow-x-auto rounded-2xl border border-byb-border dark:border-byb-darkBorder">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-byb-bg dark:bg-byb-darkElevated text-xs font-bold uppercase tracking-wider text-byb-muted dark:text-byb-darkMuted border-b border-byb-border dark:border-byb-darkBorder">
+                    <th class="py-3 px-4">Producto</th>
+                    <th class="py-3 px-4 text-right">Unidades</th>
+                    <th class="py-3 px-4 text-right">Ingresos ARS</th>
+                    <th class="py-3 px-4 text-right">% Facturación</th>
+                    <th class="py-3 px-4 text-right">Clics WA</th>
+                  </tr>
+                </thead>
+                <tbody id="sales-by-product-tbody" class="divide-y divide-byb-border/70 dark:divide-byb-darkBorder"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sales History Table -->
+          <div>
+            <h3 class="font-bold text-base text-byb-text dark:text-white mb-3">Historial de ventas registradas</h3>
+            <div class="overflow-x-auto rounded-2xl border border-byb-border dark:border-byb-darkBorder">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-byb-bg dark:bg-byb-darkElevated text-xs font-bold uppercase tracking-wider text-byb-muted dark:text-byb-darkMuted border-b border-byb-border dark:border-byb-darkBorder">
+                    <th class="py-3 px-4">Fecha</th>
+                    <th class="py-3 px-4">Producto</th>
+                    <th class="py-3 px-4 text-right">Cant.</th>
+                    <th class="py-3 px-4 text-right">Total</th>
+                    <th class="py-3 px-4">Origen / Nota</th>
+                    <th class="py-3 px-4 text-right">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="sales-history-tbody" class="divide-y divide-byb-border/70 dark:divide-byb-darkBorder"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: WhatsApp Clicks Report -->
+        <div id="admin-tab-whatsapp" class="hidden space-y-5">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="rounded-2xl bg-byb-bg dark:bg-byb-darkElevated p-4 border border-byb-border/70 dark:border-byb-darkBorder">
+              <span class="text-xs text-byb-muted dark:text-byb-darkMuted block">Aperturas en productos</span>
+              <span id="report-total-product-clicks" class="font-extrabold text-2xl text-byb-text dark:text-white">0</span>
+            </div>
+            <div class="rounded-2xl bg-byb-bg dark:bg-byb-darkElevated p-4 border border-byb-border/70 dark:border-byb-darkBorder">
+              <span class="text-xs text-byb-muted dark:text-byb-darkMuted block">Consultas generales</span>
+              <span id="report-general-clicks" class="font-extrabold text-2xl text-byb-text dark:text-white">0</span>
+            </div>
+            <div class="col-span-2 sm:col-span-1 rounded-2xl bg-byb-bg dark:bg-byb-darkElevated p-4 border border-byb-border/70 dark:border-byb-darkBorder">
+              <span class="text-xs text-byb-muted dark:text-byb-darkMuted block">Último clic</span>
+              <span id="report-last-click" class="font-semibold text-xs sm:text-sm text-byb-text dark:text-white block mt-1">Sin registros aún</span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-byb-border dark:border-byb-darkBorder">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-byb-bg dark:bg-byb-darkElevated text-xs font-bold uppercase tracking-wider text-byb-muted dark:text-byb-darkMuted border-b border-byb-border dark:border-byb-darkBorder">
+                  <th class="py-3 px-4">#</th>
+                  <th class="py-3 px-4">Producto</th>
+                  <th class="py-3 px-4">Categoría</th>
+                  <th class="py-3 px-4 text-right">Clics WA</th>
+                  <th class="py-3 px-4 text-right">% Participación</th>
+                  <th class="py-3 px-4 text-right">Última vez</th>
+                </tr>
+              </thead>
+              <tbody id="report-products-tbody" class="divide-y divide-byb-border/70 dark:divide-byb-darkBorder"></tbody>
+            </table>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button
+              type="button"
+              onclick="exportReportCSV()"
+              class="px-4 py-2 rounded-full bg-byb-bg dark:bg-byb-darkElevated hover:bg-byb-border dark:hover:bg-byb-darkBorder text-byb-text dark:text-white text-xs sm:text-sm font-semibold border border-byb-border dark:border-byb-darkBorder transition-colors"
+            >
+              Descargar Clics CSV
+            </button>
+
+            <button
+              type="button"
+              onclick="resetLocalWhatsAppReport()"
+              class="px-4 py-2 rounded-full text-red-600 dark:text-red-400 hover:bg-red-500/10 text-xs sm:text-sm font-semibold transition-colors"
+            >
+              Reiniciar contadores de clics
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab 3: Webhook Configuration -->
+        <div id="admin-tab-webhook" class="hidden space-y-5">
+          <div id="webhook-status-box" class="rounded-2xl p-4 border text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3"></div>
+
+          <div class="rounded-2xl bg-byb-bg/70 dark:bg-byb-darkElevated/70 p-4 border border-byb-border dark:border-byb-darkBorder space-y-3 text-xs text-byb-muted dark:text-byb-darkMuted">
+            <p class="font-bold text-sm text-byb-text dark:text-white">URL de Google Sheets Webhook (Google Apps Script)</p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                id="admin-webhook-url-input"
+                type="url"
+                placeholder="https://script.google.com/macros/s/.../exec"
+                class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-byb-darkCard border border-byb-border dark:border-byb-darkBorder text-xs sm:text-sm text-byb-text dark:text-white focus:outline-none focus:border-byb-accent"
+              />
+              <button
+                type="button"
+                onclick="saveWebhookUrlFromAdmin()"
+                class="px-4 py-2.5 rounded-xl bg-byb-accent hover:bg-byb-accentHover text-white text-xs sm:text-sm font-semibold transition-colors shrink-0"
+              >
+                Guardar URL
+              </button>
+            </div>
+            <p>• También podés fijar la URL <code class="font-mono text-byb-accent">/exec</code> en <code class="font-mono text-byb-accent">const WHATSAPP_WEBHOOK_URL</code> dentro de <code class="font-mono">index.html</code>.</p>
+            <p>• Para cambiar la contraseña del Panel Admin, editá <code class="font-mono text-byb-accent">ADMIN_PASSWORD</code> (actualmente <code class="font-mono">deptomiami135</code>) dentro de <code class="font-mono">index.html</code>.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onclick="sendTestWebhookPing()"
+              class="px-4 py-2.5 rounded-full bg-byb-accent hover:bg-byb-accentHover text-white text-xs sm:text-sm font-semibold transition-colors"
+            >
+              Probar envío a Google Sheets
+            </button>
+            <button
+              type="button"
+              onclick="exportSalesCSV()"
+              class="px-4 py-2.5 rounded-full bg-byb-bg dark:bg-byb-darkElevated hover:bg-byb-border dark:hover:bg-byb-darkBorder text-byb-text dark:text-white text-xs sm:text-sm font-semibold border border-byb-border dark:border-byb-darkBorder transition-colors"
+            >
+              Exportar ventas CSV
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div id="cart-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden"></div>
+
+  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white dark:bg-byb-darkCard shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col border-l border-byb-border dark:border-byb-darkBorder" aria-label="Carrito de compras">
+    <div class="px-6 py-5 border-b border-byb-border dark:border-byb-darkBorder flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <h2 class="font-bold text-xl text-byb-text dark:text-white">Tu Carrito</h2>
+        <span id="drawer-item-count" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-byb-bg dark:bg-byb-darkElevated text-byb-muted dark:text-byb-darkMuted">0 items</span>
+      </div>
+      <button type="button" onclick="toggleCartDrawer(false)" aria-label="Cerrar carrito" class="p-2 rounded-full bg-byb-bg dark:bg-byb-darkElevated hover:bg-byb-border dark:hover:bg-byb-darkBorder text-byb-text dark:text-white transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div id="cart-items-box" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Cart items rendered dynamically -->
+    </div>
+
+    <div id="cart-summary-footer" class="p-6 border-t border-byb-border dark:border-byb-darkBorder bg-byb-bg/60 dark:bg-byb-darkElevated/60 hidden">
+      <div class="flex items-center justify-between mb-4">
+        <span class="font-bold text-base text-byb-text dark:text-white">Total</span>
+        <span id="cart-total-amount" class="font-extrabold text-2xl text-byb-text dark:text-white">$0</span>
+      </div>
+      <a
+        id="cart-whatsapp-link"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        onclick="handleCartWhatsAppClick()"
+        class="w-full py-3.5 px-6 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition-all active:scale-95 flex items-center justify-center gap-2"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+        Hablar por WhatsApp
+      </a>
+    </div>
+  </aside>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/5491167926416?text=%C2%A1Hola%20*BYB%20TEC*!%20%F0%9F%91%8B%20Quiero%20hacer%20una%20consulta%20sobre%20los%20productos."
+    target="_blank"
+    rel="noopener noreferrer"
+    onclick="trackGeneralWhatsAppClick('Botón flotante')"
+    aria-label="Consultar por WhatsApp"
+    title="Consultar por WhatsApp (+54 9 11 6792-6416)"
+    class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-600/30 flex items-center justify-center transition-transform hover:scale-105 active:scale-95"
+  >
+    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+    </svg>
+  </a>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-full bg-byb-text dark:bg-white text-white dark:text-byb-text text-sm font-medium shadow-xl pointer-events-none">
+    <svg class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-text">Producto agregado al carrito</span>
+  </div>
+
+  <!-- BYB TEC Storefront & Tracking Logic -->
+  <script>
+    // Google Apps Script Web App webhook URL
+    const WHATSAPP_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz-FxNz4mnppsO0BOeBDTlFUAAx-ApvHGxYagvNDTmT9H43IYqh8P8h2mAtt5jUnyHjdw/exec";
+
+    // Admin panel password
+    const ADMIN_PASSWORD = "deptomiami135";
+
+    const BYB_CONFIG = {
+      brandName: "BYB TEC",
+      whatsappNumber: "5491167926416",
+      whatsappDisplay: "+54 9 11 6792-6416",
+      storageReportKey: "byb_tec_wa_report_v1",
+      storageSalesKey: "byb_tec_sales_v1",
+      storageCartKey: "byb_tec_cart_v1",
+      storageWebhookKey: "byb_tec_webhook_url_v1",
+      sessionAdminKey: "byb_tec_admin_auth"
+    };
+
+    const FALLBACK_SVGS = {
+      charger20w: `
+        <svg viewBox="0 0 220 170" class="w-full h-full max-h-40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="110" cy="154" rx="42" ry="6" fill="#000" fill-opacity="0.09"/>
+          <rect x="92" y="18" width="7" height="28" rx="3.5" fill="#C7C7CC"/>
+          <rect x="121" y="18" width="7" height="28" rx="3.5" fill="#C7C7CC"/>
+          <rect x="82" y="44" width="56" height="20" rx="7" fill="#F8F8FA" stroke="#D1D1D6" stroke-width="1.4"/>
+          <rect x="72" y="58" width="76" height="88" rx="18" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="1.5"/>
+          <text x="110" y="106" text-anchor="middle" fill="#6E6E73" font-size="13" font-weight="700">20W</text>
+          <rect x="99" y="116" width="22" height="5" rx="2.5" fill="#D1D1D6"/>
+        </svg>
+      `,
+      airpodsPro: `
+        <svg viewBox="0 0 220 170" class="w-full h-full max-h-40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="110" cy="154" rx="52" ry="6" fill="#000" fill-opacity="0.09"/>
+          <path d="M62 56C62 34 80 22 110 22C140 22 158 34 158 56V68H62V56Z" fill="#F9F9FB" stroke="#D1D1D6" stroke-width="1.4"/>
+          <rect x="82" y="52" width="10" height="36" rx="5" fill="#FFFFFF" stroke="#D1D1D6"/>
+          <ellipse cx="85" cy="52" rx="12" ry="10" fill="#FFFFFF" stroke="#D1D1D6"/>
+          <rect x="128" y="52" width="10" height="36" rx="5" fill="#FFFFFF" stroke="#D1D1D6"/>
+          <ellipse cx="135" cy="52" rx="12" ry="10" fill="#FFFFFF" stroke="#D1D1D6"/>
+          <rect x="60" y="68" width="100" height="78" rx="22" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="1.5"/>
+          <circle cx="110" cy="96" r="3" fill="#22C55E"/>
+        </svg>
+      `,
+      airpodsMax: `
+        <svg viewBox="0 0 220 170" class="w-full h-full max-h-40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="110" cy="156" rx="50" ry="6" fill="#000" fill-opacity="0.09"/>
+          <path d="M62 86V68C62 38 84 20 110 20C136 20 158 38 158 68V86" stroke="#C7C7CC" stroke-width="9" stroke-linecap="round"/>
+          <rect x="46" y="86" width="28" height="58" rx="14" fill="#E5E5EA" stroke="#AEAEB2" stroke-width="1.3"/>
+          <rect x="146" y="86" width="28" height="58" rx="14" fill="#E5E5EA" stroke="#AEAEB2" stroke-width="1.3"/>
+        </svg>
+      `,
+      go4Pro: `
+        <svg viewBox="0 0 220 170" class="w-full h-full max-h-40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="106" cy="155" rx="56" ry="6" fill="#000" fill-opacity="0.14"/>
+          <path d="M154 58C168 38 186 40 189 54C192 68 174 80 158 76" stroke="#3F3F46" stroke-width="6.5" stroke-linecap="round"/>
+          <rect x="44" y="52" width="118" height="94" rx="22" fill="#18181B" stroke="#3F3F46" stroke-width="1.5"/>
+          <rect x="52" y="60" width="102" height="78" rx="16" fill="#27272A"/>
+          <text x="103" y="103" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">JBL Go 4</text>
+          <circle cx="103" cy="122" r="2.8" fill="#0071E3"/>
+        </svg>
+      `,
+      comboChargerAirpods: `
+        <svg viewBox="0 0 240 170" class="w-full h-full max-h-40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="120" cy="154" rx="82" ry="6" fill="#000" fill-opacity="0.09"/>
+          <rect x="48" y="34" width="6" height="20" rx="3" fill="#C7C7CC"/>
+          <rect x="68" y="34" width="6" height="20" rx="3" fill="#C7C7CC"/>
+          <rect x="34" y="58" width="54" height="82" rx="14" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="1.5"/>
+          <text x="61" y="103" text-anchor="middle" fill="#6E6E73" font-size="11" font-weight="700">20W</text>
+          <circle cx="110" cy="100" r="11" fill="#0071E3"/>
+          <path d="M110 95V105M105 100H115" stroke="#FFF" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M134 62C134 44 146 34 172 34C198 34 210 44 210 62V72H134V62Z" fill="#F9F9FB" stroke="#D1D1D6" stroke-width="1.4"/>
+          <rect x="132" y="72" width="80" height="68" rx="18" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="1.5"/>
+          <circle cx="172" cy="96" r="3" fill="#22C55E"/>
+        </svg>
+      `,
+      comboChargerSpeaker: `
+        <svg viewBox="0 0 240 170" class="w-full h-full max-h-40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="120" cy="154" rx="82" ry="6" fill="#000" fill-opacity="0.09"/>
+          <rect x="48" y="34" width="6" height="20" rx="3" fill="#C7C7CC"/>
+          <rect x="68" y="34" width="6" height="20" rx="3" fill="#C7C7CC"/>
+          <rect x="34" y="58" width="54" height="82" rx="14" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="1.5"/>
+          <text x="61" y="103" text-anchor="middle" fill="#6E6E73" font-size="11" font-weight="700">20W</text>
+          <circle cx="110" cy="100" r="11" fill="#0071E3"/>
+          <path d="M110 95V105M105 100H115" stroke="#FFF" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="132" y="60" width="80" height="80" rx="18" fill="#18181B" stroke="#3F3F46" stroke-width="1.5"/>
+          <text x="172" y="104" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">JBL Go 4</text>
+        </svg>
+      `
+    };
+
+    const PRODUCTS = [
+      {
+        id: "cargador-apple-20w-usbc",
+        name: "Cargador Apple 20W USB-C",
+        subtitle: "Carga rápida, segura y compacta",
+        description: "Adaptador de corriente USB-C de 20W pensado para recarga rápida y segura en el día a día.",
+        price: 35000,
+        badge: "Carga rápida",
+        category: "cargadores",
+        categoryLabel: "Cargadores",
+        imagePath: "img/1000285943.jpg",
+        svgKey: "charger20w",
+        specs: [
+          "Potencia de carga rápida hasta 20W",
+          "Puerto USB-C de alta eficiencia",
+          "Protección contra sobrecarga y temperatura",
+          "Formato compacto para llevar a todos lados"
+        ]
+      },
+      {
+        id: "airpods-pro-2da-gen",
+        name: "AirPods Pro 2da Gen",
+        subtitle: "Cancelación activa y sonido nítido",
+        description: "Auriculares inalámbricos con cancelación activa de ruido, modo ambiente y estuche con gran autonomía.",
+        price: 65000,
+        badge: "Destacado",
+        category: "audio",
+        categoryLabel: "Audio",
+        imagePath: "img/1000285942.jpg",
+        svgKey: "airpodsPro",
+        specs: [
+          "Cancelación Activa de Ruido",
+          "Modo Ambiente y audio envolvente",
+          "Hasta 30 hs. de batería con estuche",
+          "Ajuste cómodo con almohadillas"
+        ]
+      },
+      {
+        id: "airpods-max",
+        name: "AirPods Max",
+        subtitle: "Audio de alta fidelidad sobre la oreja",
+        description: "Auriculares circumaurales con cancelación de ruido, almohadillas suaves y diadema ergonómica.",
+        price: 85000,
+        badge: "Premium",
+        category: "audio",
+        categoryLabel: "Audio",
+        imagePath: "img/1000285925.jpg",
+        svgKey: "airpodsMax",
+        specs: [
+          "Cancelación Activa de Ruido de alto nivel",
+          "Modo Ambiente y sonido detallado",
+          "Hasta 20 hs. de reproducción continua",
+          "Almohadillas acolchadas de larga duración"
+        ]
+      },
+      {
+        id: "parlante-jbl-go-4-pro",
+        name: "Parlante JBL Go 4 Pro",
+        subtitle: "Sonido potente y portátil a todos lados",
+        description: "Parlante inalámbrico compacto con conexión Bluetooth estable, resistencia al agua y graves definidos.",
+        price: 60000,
+        badge: "Portátil",
+        category: "audio",
+        categoryLabel: "Audio",
+        imagePath: "img/1000285960.jpg",
+        svgKey: "go4Pro",
+        specs: [
+          "Conexión inalámbrica Bluetooth estable",
+          "Diseño compacto con correa de transporte",
+          "Resiste salpicaduras y uso al aire libre",
+          "Controles directos y buena autonomía"
+        ]
+      },
+      {
+        id: "combo-cargador-20w-airpods-pro",
+        name: "Combo Cargador 20W + AirPods Pro",
+        subtitle: "Carga rápida Apple 20W + AirPods Pro 2da Gen",
+        description: "Pack completo para disfrutar auriculares inalámbricos con cancelación de ruido y tener carga rápida lista desde el primer día.",
+        price: 92000,
+        badge: "Ahorro Combo",
+        category: "combos",
+        categoryLabel: "Combos",
+        imagePath: "img/1000285941.jpg",
+        svgKey: "comboChargerAirpods",
+        specs: [
+          "Incluye Cargador Apple 20W USB-C + AirPods Pro 2da Gen",
+          "Recarga rápida y eficiente para tus dispositivos",
+          "Ideal para uso diario, trabajo y viajes",
+          "Precio especial por combo en BYB TEC"
+        ]
+      },
+      {
+        id: "combo-cargador-20w-jbl-go-4-pro",
+        name: "Combo Cargador 20W + JBL Go 4 Pro",
+        subtitle: "Cargador rápido 20W + Parlante JBL Go 4 Pro",
+        description: "Combinación ideal de potencia y sonido portátil: cargador USB-C de 20W junto al Parlante JBL Go 4 Pro.",
+        price: 88000,
+        badge: "Ahorro Combo",
+        category: "combos",
+        categoryLabel: "Combos",
+        imagePath: "img/1000285940.jpg",
+        svgKey: "comboChargerSpeaker",
+        specs: [
+          "Incluye Cargador Apple 20W USB-C + Parlante JBL Go 4 Pro",
+          "Energía rápida y música portátil en un solo pack",
+          "Diseño compacto fácil de llevar en mochila",
+          "Precio promocional de combo en BYB TEC"
+        ]
+      }
+    ];
+
+    let activeCategory = "all";
+    let searchQuery = "";
+    let cartItems = [];
+
+    function createDefaultReport() {
+      const perProduct = {};
+      PRODUCTS.forEach(p => {
+        perProduct[p.id] = { clicks: 0, lastClick: null };
+      });
+      return { perProduct, generalClicks: 0, lastEvent: null };
+    }
+
+    let waReport = loadWhatsAppReport();
+    let salesRecords = loadSalesRecords();
+
+    try {
+      const savedCart = localStorage.getItem(BYB_CONFIG.storageCartKey);
+      if (savedCart) cartItems = JSON.parse(savedCart);
+    } catch (err) {
+      cartItems = [];
+    }
+
+    function getActiveWebhookUrl() {
+      const hardcoded = (WHATSAPP_WEBHOOK_URL || "").trim();
+      if (hardcoded) return hardcoded;
+      try {
+        return (localStorage.getItem(BYB_CONFIG.storageWebhookKey) || "").trim();
+      } catch (err) {
+        return "";
+      }
+    }
+
+    function loadSalesRecords() {
+      try {
+        const raw = localStorage.getItem(BYB_CONFIG.storageSalesKey);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveSalesRecords() {
+      try {
+        localStorage.setItem(BYB_CONFIG.storageSalesKey, JSON.stringify(salesRecords));
+      } catch (err) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function loadWhatsAppReport() {
+      const base = createDefaultReport();
+      try {
+        const raw = localStorage.getItem(BYB_CONFIG.storageReportKey);
+        if (!raw) return base;
+        const parsed = JSON.parse(raw);
+        PRODUCTS.forEach(p => {
+          if (parsed.perProduct && parsed.perProduct[p.id]) {
+            base.perProduct[p.id] = {
+              clicks: Number(parsed.perProduct[p.id].clicks) || 0,
+              lastClick: parsed.perProduct[p.id].lastClick || null
+            };
+          }
+        });
+        base.generalClicks = Number(parsed.generalClicks) || 0;
+        base.lastEvent = parsed.lastEvent || null;
+      } catch (err) {
+        return base;
+      }
+      return base;
+    }
+
+    function saveWhatsAppReport() {
+      try {
+        localStorage.setItem(BYB_CONFIG.storageReportKey, JSON.stringify(waReport));
+      } catch (err) {
+        // Ignore storage restrictions
+      }
+      updateHeaderWhatsAppBadge();
+    }
+
+    function getTotalProductWhatsAppClicks() {
+      return PRODUCTS.reduce((sum, p) => sum + (waReport.perProduct[p.id]?.clicks || 0), 0);
+    }
+
+    function updateHeaderWhatsAppBadge() {
+      const badge = document.getElementById("header-wa-total-badge");
+      if (badge) {
+        badge.textContent = getTotalProductWhatsAppClicks();
+      }
+    }
+
+    function getUnitsSoldByProduct() {
+      const unitsMap = {};
+      PRODUCTS.forEach(p => { unitsMap[p.id] = 0; });
+      salesRecords.forEach(sale => {
+        if (sale && sale.productoId && Object.prototype.hasOwnProperty.call(unitsMap, sale.productoId)) {
+          unitsMap[sale.productoId] += Math.max(0, Number(sale.cantidad) || 0);
+        }
+      });
+      return unitsMap;
+    }
+
+    function getBestSellerInfo() {
+      const unitsMap = getUnitsSoldByProduct();
+      const totalUnitsSold = Object.values(unitsMap).reduce((a, b) => a + b, 0);
+
+      if (totalUnitsSold > 0) {
+        const maxUnits = Math.max(...PRODUCTS.map(p => unitsMap[p.id] || 0));
+        const leaderIds = PRODUCTS.filter(p => (unitsMap[p.id] || 0) === maxUnits).map(p => p.id);
+        return { mode: "sales", leaderIds, maxUnits, unitsMap };
+      }
+
+      const totalWaClicks = getTotalProductWhatsAppClicks();
+      if (totalWaClicks > 0) {
+        const maxClicks = Math.max(...PRODUCTS.map(p => waReport.perProduct[p.id]?.clicks || 0));
+        const leaderIds = PRODUCTS.filter(p => (waReport.perProduct[p.id]?.clicks || 0) === maxClicks).map(p => p.id);
+        return { mode: "whatsapp_fallback", leaderIds, maxClicks, unitsMap };
+      }
+
+      return { mode: "none", leaderIds: [], maxUnits: 0, unitsMap };
+    }
+
+    function formatARS(value) {
+      return "$" + Number(value).toLocaleString("es-AR");
+    }
+
+    function buildWhatsAppURL(messageText) {
+      return `https://wa.me/${BYB_CONFIG.whatsappNumber}?text=${encodeURIComponent(messageText)}`;
+    }
+
+    // Non-blocking POST request to Google Apps Script with keepalive: true
+    function sendToGoogleSheetsWebhook(payload) {
+      const url = getActiveWebhookUrl();
+      if (!url) return false;
+      const bodyStr = JSON.stringify(payload);
+
+      try {
+        fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          keepalive: true,
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: bodyStr
+        }).catch(() => {});
+        return true;
+      } catch (err) {
+        try {
+          if (navigator.sendBeacon) {
+            const blob = new Blob([bodyStr], { type: "text/plain;charset=utf-8" });
+            return navigator.sendBeacon(url, blob);
+          }
+        } catch (beaconErr) {
+          // Ignore beacon errors
+        }
+        return false;
+      }
+    }
+
+    // Register both WhatsApp click and sale when user taps WhatsApp on a product or cart
+    function registerWhatsAppClickAndSale(product, sourceLabel, qty = 1, customChannel = "") {
+      if (!product) return;
+      const safeQty = Math.max(1, Number(qty) || 1);
+      const now = new Date();
+      const fechaLocal = now.toLocaleString("es-AR");
+      const totalVenta = product.price * safeQty;
+      const canalLabel = customChannel || `WhatsApp (${sourceLabel})`;
+
+      if (!waReport.perProduct[product.id]) {
+        waReport.perProduct[product.id] = { clicks: 0, lastClick: null };
+      }
+      waReport.perProduct[product.id].clicks += 1;
+      waReport.perProduct[product.id].lastClick = fechaLocal;
+      waReport.lastEvent = `${product.name} (${sourceLabel}) • ${fechaLocal}`;
+      saveWhatsAppReport();
+
+      const saleEntry = {
+        id: "wa-sale-" + now.getTime() + "-" + Math.random().toString(36).slice(2, 6),
+        timestamp: now.toISOString(),
+        fechaLocal,
+        productoId: product.id,
+        producto: product.name,
+        cantidad: safeQty,
+        precioUnitario: product.price,
+        total: totalVenta,
+        canal: canalLabel,
+        nota: `Clic WA (${sourceLabel})`
+      };
+      salesRecords.unshift(saleEntry);
+      saveSalesRecords();
+
+      sendToGoogleSheetsWebhook({
+        fecha: fechaLocal,
+        evento: "whatsapp_venta",
+        producto: product.name,
+        cantidad: safeQty,
+        monto: totalVenta,
+        origen: sourceLabel,
+        whatsapp: BYB_CONFIG.whatsappDisplay
+      });
+
+      renderCatalog();
+      if (isAdminAuthenticated()) {
+        renderAdminPanel();
+      }
+    }
+
+    function trackGeneralWhatsAppClick(sourceLabel) {
+      const now = new Date();
+      const fechaLocal = now.toLocaleString("es-AR");
+      waReport.generalClicks += 1;
+      waReport.lastEvent = `Consulta general (${sourceLabel}) • ${fechaLocal}`;
+      saveWhatsAppReport();
+
+      sendToGoogleSheetsWebhook({
+        fecha: fechaLocal,
+        evento: "whatsapp_click",
+        producto: "Consulta general BYB TEC",
+        cantidad: 1,
+        monto: 0,
+        origen: sourceLabel,
+        whatsapp: BYB_CONFIG.whatsappDisplay
+      });
+    }
+
+    function buildProductVisualMarkup(product, extraImgClass = "w-full h-44 object-contain rounded-xl") {
+      const fallbackId = "svg-fallback-" + product.id + "-" + Math.random().toString(36).slice(2, 7);
+      return `
+        <img
+          src="${product.imagePath}"
+          alt="${product.name}"
+          class="${extraImgClass}"
+          onload="var fb = document.getElementById('${fallbackId}'); if (fb) fb.style.display='none';"
+          onerror="this.style.display='none'; var fb = document.getElementById('${fallbackId}'); if (fb) fb.style.display='flex';"
+        />
+        <div id="${fallbackId}" class="w-full h-44 flex items-center justify-center">
+          ${FALLBACK_SVGS[product.svgKey] || ""}
+        </div>
+      `;
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("products-grid");
+      const q = searchQuery.trim().toLowerCase();
+      const bestSeller = getBestSellerInfo();
+
+      const filtered = PRODUCTS.filter(item => {
+        const matchCat = activeCategory === "all" || item.category === activeCategory;
+        const matchText =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.subtitle.toLowerCase().includes(q) ||
+          item.categoryLabel.toLowerCase().includes(q) ||
+          item.specs.some(s => s.toLowerCase().includes(q));
+        return matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white dark:bg-byb-darkCard rounded-3xl p-10 text-center border border-byb-border dark:border-byb-darkBorder">
+            <p class="font-bold text-lg text-byb-text dark:text-white">No se encontraron productos</p>
+            <p class="text-sm text-byb-muted dark:text-byb-darkMuted mt-1">Probá buscando con otra palabra o limpiá los filtros.</p>
+            <button type="button" onclick="resetCatalogFilters()" class="mt-4 px-5 py-2.5 rounded-full bg-byb-accent text-white text-sm font-semibold hover:bg-byb-accentHover transition-colors">
+              Mostrar todos
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(product => {
+        const directMsg = `¡Hola *BYB TEC*! 👋 Quiero pedir / consultar por:\n• *${product.name}* (${formatARS(product.price)})`;
+        const waUrl = buildWhatsAppURL(directMsg);
+        const isTopSeller = bestSeller.leaderIds.includes(product.id);
+        const topBadgeText = bestSeller.mode === "whatsapp_fallback"
+          ? `Más vendido (${bestSeller.maxClicks} WA)`
+          : `Más vendido (${bestSeller.maxUnits})`;
+
+        return `
+          <article class="card-item bg-white dark:bg-byb-darkCard rounded-3xl p-6 shadow-soft hover:shadow-hover border border-white dark:border-byb-darkBorder flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-byb-bg dark:bg-byb-darkElevated text-byb-muted dark:text-byb-darkMuted">
+                  ${product.categoryLabel}
+                </span>
+                ${isTopSeller ? `
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                    ★ ${topBadgeText}
+                  </span>
+                ` : (product.badge ? `
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-byb-accent/10 text-byb-accent">
+                    ${product.badge}
+                  </span>
+                ` : "")}
+              </div>
+
+              <button
+                type="button"
+                onclick="openDetailModal('${product.id}')"
+                aria-label="Ver detalles de ${product.name}"
+                class="w-full bg-byb-bg/85 dark:bg-byb-darkElevated rounded-2xl p-4 mb-5 flex items-center justify-center overflow-hidden group-hover:scale-[1.02] transition-transform cursor-pointer"
+              >
+                ${buildProductVisualMarkup(product)}
+              </button>
+
+              <h3 class="font-bold text-lg text-byb-text dark:text-white leading-snug">
+                ${product.name}
+              </h3>
+              <p class="text-sm text-byb-muted dark:text-byb-darkMuted mt-1 line-clamp-2">
+                ${product.subtitle}
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-byb-border/70 dark:border-byb-darkBorder">
+              <div class="flex items-baseline justify-between gap-2 mb-4">
+                <span class="font-extrabold text-2xl text-byb-text dark:text-white tracking-tight">
+                  ${formatARS(product.price)}
+                </span>
+                <button
+                  type="button"
+                  onclick="openDetailModal('${product.id}')"
+                  class="text-xs font-semibold text-byb-accent hover:underline"
+                >
+                  Ver detalles
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onclick="addToCart('${product.id}')"
+                  class="py-2.5 px-3 rounded-full bg-byb-accent hover:bg-byb-accentHover text-white text-xs sm:text-sm font-semibold transition-all active:scale-95 flex items-center justify-center gap-1.5"
+                >
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                  Agregar
+                </button>
+
+                <a
+                  href="${waUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onclick="handleCardWhatsAppClick('${product.id}')"
+                  class="py-2.5 px-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition-all active:scale-95 flex items-center justify-center gap-1.5"
+                >
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                  </svg>
+                  WhatsApp
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function handleCardWhatsAppClick(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (product) {
+        registerWhatsAppClickAndSale(product, "Tarjeta de producto", 1, "WhatsApp Tarjeta");
+      }
+    }
+
+    function selectCategory(category) {
+      activeCategory = category;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        const isCurrent = btn.dataset.cat === category;
+        btn.className = isCurrent
+          ? "cat-btn px-4 py-2 rounded-full text-sm font-semibold transition-all bg-byb-text dark:bg-byb-accent text-white shadow-sm"
+          : "cat-btn px-4 py-2 rounded-full text-sm font-semibold transition-all bg-white dark:bg-byb-darkCard text-byb-muted dark:text-byb-darkMuted hover:text-byb-text dark:hover:text-white border border-byb-border dark:border-byb-darkBorder";
+      });
+      renderCatalog();
+    }
+
+    function setSearchQuery(value) {
+      searchQuery = value || "";
+      const desktopEl = document.getElementById("search-desktop");
+      const mobileEl = document.getElementById("search-mobile");
+      if (desktopEl && desktopEl.value !== searchQuery) desktopEl.value = searchQuery;
+      if (mobileEl && mobileEl.value !== searchQuery) mobileEl.value = searchQuery;
+      renderCatalog();
+    }
+
+    function resetCatalogFilters() {
+      setSearchQuery("");
+      selectCategory("all");
+    }
+
+    function openQuickWhatsAppReportModal() {
+      renderQuickWhatsAppReportModal();
+      const modal = document.getElementById("quick-wa-report-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeQuickWhatsAppReportModal() {
+      const modal = document.getElementById("quick-wa-report-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function renderQuickWhatsAppReportModal() {
+      const totalClicks = getTotalProductWhatsAppClicks();
+      document.getElementById("quick-wa-total-product").textContent = totalClicks;
+      document.getElementById("quick-wa-total-general").textContent = waReport.generalClicks || 0;
+      document.getElementById("quick-wa-last-event").textContent = waReport.lastEvent || "Sin registros aún";
+
+      const sorted = [...PRODUCTS].sort((a, b) => (waReport.perProduct[b.id]?.clicks || 0) - (waReport.perProduct[a.id]?.clicks || 0));
+      document.getElementById("quick-wa-tbody").innerHTML = sorted.map(product => {
+        const entry = waReport.perProduct[product.id] || { clicks: 0, lastClick: null };
+        const share = totalClicks > 0 ? ((entry.clicks / totalClicks) * 100).toFixed(1) + "%" : "0%";
+        return `
+          <tr class="hover:bg-byb-bg/60 dark:hover:bg-byb-darkElevated/50 transition-colors">
+            <td class="py-3 px-4 font-semibold text-byb-text dark:text-white">${product.name}</td>
+            <td class="py-3 px-4 text-right font-extrabold text-emerald-700 dark:text-emerald-400">${entry.clicks}</td>
+            <td class="py-3 px-4 text-right text-xs text-byb-muted dark:text-byb-darkMuted">${share}</td>
+            <td class="py-3 px-4 text-right text-xs text-byb-muted dark:text-byb-darkMuted">${entry.lastClick || "—"}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openDetailModal(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const bestSeller = getBestSellerInfo();
+      const isTopSeller = bestSeller.leaderIds.includes(product.id);
+      const badgeLabel = isTopSeller
+        ? (bestSeller.mode === "whatsapp_fallback"
+            ? `${product.categoryLabel} • ★ Más vendido (${bestSeller.maxClicks} clics WA)`
+            : `${product.categoryLabel} • ★ Más vendido (${bestSeller.maxUnits} u.)`)
+        : product.categoryLabel;
+
+      document.getElementById("modal-category-badge").textContent = badgeLabel;
+      document.getElementById("modal-product-title").textContent = product.name;
+      document.getElementById("modal-product-subtitle").textContent = product.subtitle;
+      document.getElementById("modal-product-price").textContent = formatARS(product.price);
+      document.getElementById("modal-product-desc").textContent = product.description;
+      document.getElementById("modal-visual-box").innerHTML = buildProductVisualMarkup(product, "w-full h-48 object-contain rounded-xl");
+
+      document.getElementById("modal-product-specs").innerHTML = product.specs.map(spec => `
+        <li class="flex items-start gap-2">
+          <svg class="w-4 h-4 text-byb-accent shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>${spec}</span>
+        </li>
+      `).join("");
+
+      document.getElementById("modal-add-cart-btn").onclick = () => {
+        addToCart(product.id);
+        closeDetailModal();
+      };
+
+      const msg = `¡Hola *BYB TEC*! 👋 Quiero pedir / consultar por:\n• *${product.name}* (${formatARS(product.price)})`;
+      const modalWaLink = document.getElementById("modal-whatsapp-link");
+      modalWaLink.href = buildWhatsAppURL(msg);
+      modalWaLink.onclick = () => {
+        registerWhatsAppClickAndSale(product, "Modal de detalle", 1, "WhatsApp Modal");
+      };
+
+      const modal = document.getElementById("detail-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById("detail-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(BYB_CONFIG.storageCartKey, JSON.stringify(cartItems));
+      } catch (err) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function addToCart(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      const existing = cartItems.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cartItems.push({ id: productId, qty: 1 });
+      }
+      saveCart();
+      renderCartDrawer();
+      showToast(`${product.name} agregado al carrito`);
+    }
+
+    function updateCartQty(productId, delta) {
+      const idx = cartItems.findIndex(item => item.id === productId);
+      if (idx === -1) return;
+      cartItems[idx].qty += delta;
+      if (cartItems[idx].qty <= 0) {
+        cartItems.splice(idx, 1);
+      }
+      saveCart();
+      renderCartDrawer();
+    }
+
+    function removeCartItem(productId) {
+      cartItems = cartItems.filter(item => item.id !== productId);
+      saveCart();
+      renderCartDrawer();
+    }
+
+    function renderCartDrawer() {
+      const totalUnits = cartItems.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById("cart-badge").textContent = totalUnits;
+      document.getElementById("drawer-item-count").textContent = `${totalUnits} ${totalUnits === 1 ? "item" : "items"}`;
+
+      const container = document.getElementById("cart-items-box");
+      const footer = document.getElementById("cart-summary-footer");
+
+      if (cartItems.length === 0) {
+        footer.classList.add("hidden");
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-16 h-16 rounded-full bg-byb-bg dark:bg-byb-darkElevated flex items-center justify-center text-byb-muted dark:text-byb-darkMuted mb-4">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+            </div>
+            <p class="font-bold text-base text-byb-text dark:text-white">Tu carrito está vacío</p>
+            <p class="text-xs text-byb-muted dark:text-byb-darkMuted mt-1 max-w-[240px]">
+              Agregá los productos que quieras y tocá Hablar por WhatsApp para pedirlos.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove("hidden");
+      let totalAmount = 0;
+
+      container.innerHTML = cartItems.map(entry => {
+        const product = PRODUCTS.find(p => p.id === entry.id);
+        if (!product) return "";
+        const lineTotal = product.price * entry.qty;
+        totalAmount += lineTotal;
+
+        return `
+          <div class="bg-byb-bg/70 dark:bg-byb-darkElevated rounded-2xl p-4 flex items-center gap-3.5 border border-byb-border/60 dark:border-byb-darkBorder">
+            <div class="w-16 h-16 rounded-xl bg-white dark:bg-byb-darkCard p-2 flex items-center justify-center shrink-0 overflow-hidden">
+              ${buildProductVisualMarkup(product, "w-full h-full object-contain")}
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <h4 class="font-bold text-sm text-byb-text dark:text-white truncate">${product.name}</h4>
+              <p class="text-xs text-byb-muted dark:text-byb-darkMuted mt-0.5">${formatARS(product.price)} c/u</p>
+
+              <div class="flex items-center justify-between mt-3">
+                <div class="inline-flex items-center bg-white dark:bg-byb-darkCard rounded-full border border-byb-border dark:border-byb-darkBorder p-0.5">
+                  <button type="button" onclick="updateCartQty('${product.id}', -1)" aria-label="Quitar uno" class="w-6 h-6 rounded-full flex items-center justify-center text-byb-text dark:text-white hover:bg-byb-bg dark:hover:bg-byb-darkElevated text-sm font-bold">-</button>
+                  <span class="px-2.5 text-xs font-bold text-byb-text dark:text-white">${entry.qty}</span>
+                  <button type="button" onclick="updateCartQty('${product.id}', 1)" aria-label="Sumar uno" class="w-6 h-6 rounded-full flex items-center justify-center text-byb-text dark:text-white hover:bg-byb-bg dark:hover:bg-byb-darkElevated text-sm font-bold">+</button>
+                </div>
+
+                <span class="font-extrabold text-sm text-byb-text dark:text-white">${formatARS(lineTotal)}</span>
+              </div>
+            </div>
+
+            <button type="button" onclick="removeCartItem('${product.id}')" aria-label="Eliminar producto" class="p-1.5 text-byb-muted dark:text-byb-darkMuted hover:text-red-500 transition-colors self-start">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("cart-total-amount").textContent = formatARS(totalAmount);
+
+      const lines = cartItems.map(entry => {
+        const product = PRODUCTS.find(p => p.id === entry.id);
+        return `• ${entry.qty}x ${product.name} — ${formatARS(product.price * entry.qty)}`;
+      }).join("\n");
+
+      const orderMessage = `¡Hola *BYB TEC*! 👋 Quiero hacer el siguiente pedido:\n\n${lines}\n\n*Total estimado:* ${formatARS(totalAmount)}\n\n¿Me confirmás disponibilidad y medios de pago?`;
+      document.getElementById("cart-whatsapp-link").href = buildWhatsAppURL(orderMessage);
+    }
+
+    function handleCartWhatsAppClick() {
+      cartItems.forEach(entry => {
+        const product = PRODUCTS.find(p => p.id === entry.id);
+        if (product) {
+          registerWhatsAppClickAndSale(product, "Carrito", entry.qty, "WhatsApp Carrito");
+        }
+      });
+    }
+
+    function toggleCartDrawer(open) {
+      const backdrop = document.getElementById("cart-backdrop");
+      const drawer = document.getElementById("cart-drawer");
+      if (open) {
+        backdrop.classList.remove("hidden");
+        drawer.classList.remove("translate-x-full");
+        document.body.style.overflow = "hidden";
+      } else {
+        backdrop.classList.add("hidden");
+        drawer.classList.add("translate-x-full");
+        document.body.style.overflow = "";
+      }
+    }
+
+    function isAdminAuthenticated() {
+      try {
+        return sessionStorage.getItem(BYB_CONFIG.sessionAdminKey) === "1";
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function openAdminAccess() {
+      if (isAdminAuthenticated()) {
+        openAdminPanel();
+        return;
+      }
+      const errEl = document.getElementById("admin-login-error");
+      const inputEl = document.getElementById("admin-pin-input");
+      if (errEl) errEl.classList.add("hidden");
+      if (inputEl) inputEl.value = "";
+
+      const loginModal = document.getElementById("admin-login-modal");
+      loginModal.classList.remove("hidden");
+      loginModal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      setTimeout(() => { if (inputEl) inputEl.focus(); }, 60);
+    }
+
+    function closeAdminLoginModal() {
+      const loginModal = document.getElementById("admin-login-modal");
+      loginModal.classList.add("hidden");
+      loginModal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function submitAdminLogin(event) {
+      event.preventDefault();
+      const inputEl = document.getElementById("admin-pin-input");
+      const errEl = document.getElementById("admin-login-error");
+      const entered = inputEl ? inputEl.value.trim() : "";
+
+      if (entered === ADMIN_PASSWORD) {
+        try { sessionStorage.setItem(BYB_CONFIG.sessionAdminKey, "1"); } catch (err) {}
+        closeAdminLoginModal();
+        openAdminPanel();
+      } else {
+        if (errEl) errEl.classList.remove("hidden");
+        if (inputEl) inputEl.select();
+      }
+    }
+
+    function logoutAdmin() {
+      try { sessionStorage.removeItem(BYB_CONFIG.sessionAdminKey); } catch (err) {}
+      closeAdminPanel();
+      showToast("Sesión de administrador cerrada");
+    }
+
+    function openAdminPanel() {
+      populateSaleProductSelect();
+      renderAdminPanel();
+      switchAdminTab("ventas");
+      const modal = document.getElementById("admin-panel-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeAdminPanel() {
+      const modal = document.getElementById("admin-panel-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function switchAdminTab(tabName) {
+      ["ventas", "whatsapp", "webhook"].forEach(t => {
+        const section = document.getElementById(`admin-tab-${t}`);
+        if (section) section.classList.toggle("hidden", t !== tabName);
+      });
+
+      document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+        const isCurrent = btn.dataset.adminTab === tabName;
+        btn.className = isCurrent
+          ? "admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-byb-accent text-byb-accent whitespace-nowrap transition-colors"
+          : "admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-byb-muted dark:text-byb-darkMuted hover:text-byb-text dark:hover:text-white whitespace-nowrap transition-colors";
+      });
+
+      renderAdminPanel();
+    }
+
+    function populateSaleProductSelect() {
+      const select = document.getElementById("sale-product-select");
+      if (!select) return;
+      const currentVal = select.value;
+      select.innerHTML = PRODUCTS.map(p => `<option value="${p.id}">${p.name} (${formatARS(p.price)})</option>`).join("");
+      if (currentVal && PRODUCTS.some(p => p.id === currentVal)) select.value = currentVal;
+      onSaleProductSelectChange();
+    }
+
+    function onSaleProductSelectChange() {
+      const select = document.getElementById("sale-product-select");
+      const priceInput = document.getElementById("sale-price-input");
+      if (!select || !priceInput) return;
+      const product = PRODUCTS.find(p => p.id === select.value);
+      if (product) priceInput.value = product.price;
+      updateSaleFormSubtotal();
+    }
+
+    function updateSaleFormSubtotal() {
+      const qty = Math.max(1, Number(document.getElementById("sale-qty-input")?.value) || 1);
+      const unitPrice = Math.max(0, Number(document.getElementById("sale-price-input")?.value) || 0);
+      const preview = document.getElementById("sale-form-subtotal-preview");
+      if (preview) preview.textContent = `Total venta: ${formatARS(qty * unitPrice)}`;
+    }
+
+    function handleRegisterSale(event) {
+      event.preventDefault();
+      const productId = document.getElementById("sale-product-select").value;
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const qty = Math.max(1, parseInt(document.getElementById("sale-qty-input").value, 10) || 1);
+      const unitPrice = Math.max(0, Number(document.getElementById("sale-price-input").value) || 0);
+      const channel = (document.getElementById("sale-channel-input").value || "Manual").trim();
+      const note = (document.getElementById("sale-note-input").value || "").trim();
+
+      const now = new Date();
+      const fechaLocal = now.toLocaleString("es-AR");
+      const total = qty * unitPrice;
+
+      const saleEntry = {
+        id: "sale-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        timestamp: now.toISOString(),
+        fechaLocal,
+        productoId: product.id,
+        producto: product.name,
+        cantidad: qty,
+        precioUnitario: unitPrice,
+        total,
+        canal: channel,
+        nota: note
+      };
+
+      salesRecords.unshift(saleEntry);
+      saveSalesRecords();
+
+      sendToGoogleSheetsWebhook({
+        fecha: saleEntry.fechaLocal,
+        evento: "venta_registrada",
+        producto: saleEntry.producto,
+        cantidad: saleEntry.cantidad,
+        monto: saleEntry.total,
+        origen: [channel, note].filter(Boolean).join(" • ") || "Manual",
+        whatsapp: BYB_CONFIG.whatsappDisplay
+      });
+
+      document.getElementById("sale-qty-input").value = "1";
+      document.getElementById("sale-note-input").value = "";
+      updateSaleFormSubtotal();
+      renderCatalog();
+      renderAdminPanel();
+      showToast(`Venta registrada: ${qty}x ${product.name} (${formatARS(total)})`);
+    }
+
+    function deleteSaleRecord(saleId) {
+      salesRecords = salesRecords.filter(s => s.id !== saleId);
+      saveSalesRecords();
+      renderCatalog();
+      renderAdminPanel();
+      showToast("Venta eliminada del historial");
+    }
+
+    function renderAdminPanel() {
+      renderSalesDashboard();
+      renderWhatsAppReportTab();
+      renderWebhookStatusBox();
+    }
+
+    function renderSalesDashboard() {
+      const totalRevenue = salesRecords.reduce((sum, s) => sum + (Number(s.total) || 0), 0);
+      const totalUnits = salesRecords.reduce((sum, s) => sum + (Number(s.cantidad) || 0), 0);
+      const avgTicket = salesRecords.length > 0 ? Math.round(totalRevenue / salesRecords.length) : 0;
+      const totalWaClicks = getTotalProductWhatsAppClicks();
+
+      const bestSeller = getBestSellerInfo();
+      const leaderProducts = PRODUCTS.filter(p => bestSeller.leaderIds.includes(p.id));
+      const bannerEl = document.getElementById("admin-top-seller-banner");
+
+      if (bannerEl) {
+        if (bestSeller.mode === "sales" && leaderProducts.length > 0) {
+          const names = leaderProducts.map(p => p.name).join(" y ");
+          const tieNote = leaderProducts.length > 1 ? " (empate en el primer puesto)" : "";
+          bannerEl.innerHTML = `
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-byb-accent block">Producto más vendido según registro</span>
+              <p class="font-bold text-byb-text dark:text-white mt-0.5">★ ${names}${tieNote}</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-full font-extrabold text-xs bg-emerald-600 text-white self-start sm:self-auto shrink-0">
+              ${bestSeller.maxUnits} ${bestSeller.maxUnits === 1 ? "unidad" : "unidades"}
+            </span>
+          `;
+        } else if (bestSeller.mode === "whatsapp_fallback" && leaderProducts.length > 0) {
+          const names = leaderProducts.map(p => p.name).join(" y ");
+          bannerEl.innerHTML = `
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 block">Respaldo por clics de WhatsApp</span>
+              <p class="font-bold text-byb-text dark:text-white mt-0.5">★ ${names} lideran el registro</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-full font-extrabold text-xs bg-amber-600 text-white self-start sm:self-auto shrink-0">
+              ${bestSeller.maxClicks} ${bestSeller.maxClicks === 1 ? "clic WA" : "clics WA"}
+            </span>
+          `;
+        } else {
+          bannerEl.innerHTML = `
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-byb-muted dark:text-byb-darkMuted block">Etiqueta "Más vendido"</span>
+              <p class="font-semibold text-byb-text dark:text-white mt-0.5">Aún no hay registros. Al tocar WhatsApp en un producto o carrito se actualiza automáticamente.</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-full font-bold text-xs bg-byb-bg dark:bg-byb-darkCard text-byb-muted dark:text-byb-darkMuted border border-byb-border dark:border-byb-darkBorder self-start sm:self-auto shrink-0">0 unidades</span>
+          `;
+        }
+      }
+
+      document.getElementById("kpi-sales-revenue").textContent = formatARS(totalRevenue);
+      document.getElementById("kpi-sales-units").textContent = totalUnits;
+      document.getElementById("kpi-sales-avg").textContent = formatARS(avgTicket);
+      document.getElementById("kpi-sales-wa-clicks").textContent = totalWaClicks;
+
+      const byProductTbody = document.getElementById("sales-by-product-tbody");
+      byProductTbody.innerHTML = PRODUCTS.map(product => {
+        const productSales = salesRecords.filter(s => s.productoId === product.id);
+        const units = productSales.reduce((sum, s) => sum + (Number(s.cantidad) || 0), 0);
+        const revenue = productSales.reduce((sum, s) => sum + (Number(s.total) || 0), 0);
+        const share = totalRevenue > 0 ? ((revenue / totalRevenue) * 100).toFixed(1) + "%" : "0%";
+        const waClicks = waReport.perProduct[product.id]?.clicks || 0;
+
+        return `
+          <tr class="hover:bg-byb-bg/60 dark:hover:bg-byb-darkElevated/50 transition-colors">
+            <td class="py-3 px-4 font-semibold text-byb-text dark:text-white">${product.name}</td>
+            <td class="py-3 px-4 text-right font-bold text-byb-text dark:text-white">${units}</td>
+            <td class="py-3 px-4 text-right font-extrabold text-emerald-600 dark:text-emerald-400">${formatARS(revenue)}</td>
+            <td class="py-3 px-4 text-right text-xs text-byb-muted dark:text-byb-darkMuted">${share}</td>
+            <td class="py-3 px-4 text-right text-xs font-semibold text-byb-accent">${waClicks}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const historyTbody = document.getElementById("sales-history-tbody");
+      if (salesRecords.length === 0) {
+        historyTbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-8 px-4 text-center text-xs sm:text-sm text-byb-muted dark:text-byb-darkMuted">
+              Todavía no hay ventas registradas. Cada clic en WhatsApp de un producto o carrito las registra acá.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      historyTbody.innerHTML = salesRecords.map(sale => {
+        const extraInfo = [sale.canal || "", sale.nota || ""].filter(Boolean).join(" • ");
+        return `
+          <tr class="hover:bg-byb-bg/60 dark:hover:bg-byb-darkElevated/50 transition-colors">
+            <td class="py-3 px-4 text-xs text-byb-muted dark:text-byb-darkMuted whitespace-nowrap">${sale.fechaLocal}</td>
+            <td class="py-3 px-4 font-semibold text-byb-text dark:text-white">${sale.producto}</td>
+            <td class="py-3 px-4 text-right font-bold text-byb-text dark:text-white">${sale.cantidad}</td>
+            <td class="py-3 px-4 text-right font-extrabold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">${formatARS(sale.total)}</td>
+            <td class="py-3 px-4 text-xs text-byb-muted dark:text-byb-darkMuted">${extraInfo || "—"}</td>
+            <td class="py-3 px-4 text-right">
+              <button type="button" onclick="deleteSaleRecord('${sale.id}')" class="text-xs font-semibold text-red-600 dark:text-red-400 hover:underline">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderWhatsAppReportTab() {
+      const totalClicks = getTotalProductWhatsAppClicks();
+      document.getElementById("report-total-product-clicks").textContent = totalClicks;
+      document.getElementById("report-general-clicks").textContent = waReport.generalClicks || 0;
+      document.getElementById("report-last-click").textContent = waReport.lastEvent || "Sin registros aún";
+
+      const sortedProducts = [...PRODUCTS].sort((a, b) => (waReport.perProduct[b.id]?.clicks || 0) - (waReport.perProduct[a.id]?.clicks || 0));
+      const tbody = document.getElementById("report-products-tbody");
+      tbody.innerHTML = sortedProducts.map((product, index) => {
+        const entry = waReport.perProduct[product.id] || { clicks: 0, lastClick: null };
+        const share = totalClicks > 0 ? ((entry.clicks / totalClicks) * 100).toFixed(1) + "%" : "0%";
+        return `
+          <tr class="hover:bg-byb-bg/60 dark:hover:bg-byb-darkElevated/50 transition-colors">
+            <td class="py-3 px-4 text-xs font-bold text-byb-muted dark:text-byb-darkMuted">#${index + 1}</td>
+            <td class="py-3 px-4 font-semibold text-byb-text dark:text-white">${product.name}</td>
+            <td class="py-3 px-4 text-xs text-byb-muted dark:text-byb-darkMuted">${product.categoryLabel}</td>
+            <td class="py-3 px-4 text-right font-extrabold text-emerald-700 dark:text-emerald-400">${entry.clicks}</td>
+            <td class="py-3 px-4 text-right text-xs text-byb-muted dark:text-byb-darkMuted">${share}</td>
+            <td class="py-3 px-4 text-right text-xs text-byb-muted dark:text-byb-darkMuted">${entry.lastClick || "—"}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderWebhookStatusBox() {
+      const activeUrl = getActiveWebhookUrl();
+      const statusBox = document.getElementById("webhook-status-box");
+      const urlInput = document.getElementById("admin-webhook-url-input");
+      if (urlInput && urlInput.value !== activeUrl) urlInput.value = activeUrl;
+      if (!statusBox) return;
+
+      if (activeUrl) {
+        statusBox.className = "rounded-2xl p-4 border text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-emerald-500/10 border-emerald-500/30 text-emerald-900 dark:text-emerald-200";
+        statusBox.innerHTML = `
+          <div>
+            <p class="font-bold">Google Sheets Webhook conectado</p>
+            <p class="text-xs opacity-90 break-all mt-0.5">${activeUrl}</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white self-start sm:self-auto shrink-0">Activo</span>
+        `;
+      } else {
+        statusBox.className = "rounded-2xl p-4 border text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-amber-500/10 border-amber-500/30 text-amber-950 dark:text-amber-200";
+        statusBox.innerHTML = `
+          <div>
+            <p class="font-bold">Webhook de Google Sheets pendiente de configurar</p>
+            <p class="text-xs opacity-90 mt-0.5">Pegá tu URL de Google Apps Script (/exec) abajo o en <code class="font-mono">WHATSAPP_WEBHOOK_URL</code> dentro de <code class="font-mono">index.html</code>.</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-600 text-white self-start sm:self-auto shrink-0">Solo local</span>
+        `;
+      }
+    }
+
+    function saveWebhookUrlFromAdmin() {
+      const inputEl = document.getElementById("admin-webhook-url-input");
+      const val = inputEl ? inputEl.value.trim() : "";
+      try {
+        if (val) {
+          localStorage.setItem(BYB_CONFIG.storageWebhookKey, val);
+          showToast("URL del webhook guardada en este navegador");
+        } else {
+          localStorage.removeItem(BYB_CONFIG.storageWebhookKey);
+          showToast("URL del webhook eliminada");
+        }
+      } catch (err) {
+        showToast("No se pudo guardar en localStorage");
+      }
+      renderWebhookStatusBox();
+    }
+
+    function sendTestWebhookPing() {
+      const sampleProduct = PRODUCTS[0];
+      const now = new Date();
+      const sent = sendToGoogleSheetsWebhook({
+        fecha: now.toLocaleString("es-AR"),
+        evento: "whatsapp_click",
+        producto: sampleProduct.name,
+        cantidad: 1,
+        monto: sampleProduct.price,
+        origen: "Prueba desde Panel Admin",
+        whatsapp: BYB_CONFIG.whatsappDisplay
+      });
+
+      if (sent) {
+        showToast("Ping de prueba enviado al webhook de Google Sheets");
+      } else {
+        showToast("Configurá WHATSAPP_WEBHOOK_URL para enviar a Google Sheets");
+      }
+    }
+
+    function downloadFileBlob(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportSalesCSV() {
+      const rows = [["Fecha", "ProductoID", "Producto", "Cantidad", "PrecioUnitarioARS", "TotalARS", "Canal", "Nota"]];
+      salesRecords.forEach(s => {
+        rows.push([
+          `"${(s.fechaLocal || "").replace(/"/g, '""')}"`,
+          s.productoId,
+          `"${(s.producto || "").replace(/"/g, '""')}"`,
+          s.cantidad,
+          s.precioUnitario,
+          s.total,
+          `"${(s.canal || "").replace(/"/g, '""')}"`,
+          `"${(s.nota || "").replace(/"/g, '""')}"`
+        ]);
+      });
+      downloadFileBlob(rows.map(r => r.join(",")).join("\n"), "byb-tec-reporte-ventas.csv", "text/csv;charset=utf-8;");
+      showToast("Reporte de ventas CSV descargado");
+    }
+
+    function exportReportCSV() {
+      const totalClicks = getTotalProductWhatsAppClicks();
+      const rows = [["ProductoID", "Producto", "Categoria", "Precio", "ClicsWhatsApp", "Participacion", "UltimoClic"]];
+      PRODUCTS.forEach(p => {
+        const entry = waReport.perProduct[p.id] || { clicks: 0, lastClick: "" };
+        const share = totalClicks > 0 ? ((entry.clicks / totalClicks) * 100).toFixed(1) + "%" : "0%";
+        rows.push([
+          p.id,
+          `"${p.name.replace(/"/g, '""')}"`,
+          p.categoryLabel,
+          formatARS(p.price),
+          entry.clicks,
+          share,
+          `"${(entry.lastClick || "").replace(/"/g, '""')}"`
+        ]);
+      });
+      downloadFileBlob(rows.map(r => r.join(",")).join("\n"), "byb-tec-reporte-whatsapp-productos.csv", "text/csv;charset=utf-8;");
+      showToast("Reporte de clics CSV descargado");
+    }
+
+    function resetLocalWhatsAppReport() {
+      waReport = createDefaultReport();
+      saveWhatsAppReport();
+      renderCatalog();
+      renderAdminPanel();
+      renderQuickWhatsAppReportModal();
+      showToast("Contadores de clics reiniciados");
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      try { localStorage.setItem("byb_tec_theme", isDark ? "dark" : "light"); } catch (err) {}
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    }
+
+    let toastTimer = null;
+    function showToast(text) {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-text").textContent = text;
+      box.classList.remove("hidden");
+      box.classList.add("flex", "toast-anim");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add("hidden");
+        box.classList.remove("flex", "toast-anim");
+      }, 2600);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeDetailModal();
+        closeQuickWhatsAppReportModal();
+        closeAdminLoginModal();
+        closeAdminPanel();
+        toggleCartDrawer(false);
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const yearEl = document.getElementById("footer-year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+      updateHeaderWhatsAppBadge();
+      renderCatalog();
+      renderCartDrawer();
+    });
+  </script>
+</body>
+</html>
